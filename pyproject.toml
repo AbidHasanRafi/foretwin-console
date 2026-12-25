@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "foretwin-console"
+version = "1.0.0"
+description = "Web and terminal consoles for ForeTwin, a versioned 10 m agricultural digital twin"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "pyarrow>=16",
+    "pillow>=10",
+    "fastapi>=0.110",
+    "uvicorn>=0.30",
+    "textual>=8.0",
+    "tzdata>=2024.1",
+]
+
+[project.scripts]
+foretwin-console = "foretwin_console.cli:main"
+
+[tool.setuptools]
+packages = ["foretwin_console"]
+
+[tool.setuptools.package-data]
+foretwin_console = ["static/*", "static/vendor/*"]

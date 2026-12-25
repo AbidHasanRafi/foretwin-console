@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.egg-info/
+build/
+dist/
+
+# data created or exported by the consoles
+demo_data/
+demo_data.partial/
+exports/

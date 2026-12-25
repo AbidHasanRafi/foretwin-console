@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ForeTwin twin web console</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/style.css">
+<script type="importmap">
+{ "imports": { "three": "/static/vendor/three.module.js" } }
+</script>
+</head>
+<body>
+<header class="bar">
+  <div class="title"><b>ForeTwin</b> twin web console</div>
+  <div class="meta" id="meta"></div>
+  <a class="btn" id="export" href="#" download>Export ledger (CSV)</a>
+</header>
+
+<main class="grid">
+  <section class="panel" id="p-map">
+    <h2>Block map <span class="sub" id="map-sub"></span></h2>
+    <div class="seg" id="layers">
+      <button data-layer="decision" class="on">Decision</button>
+      <button data-layer="p_change">p<sub>k</sub></button>
+      <button data-layer="age">Last write</button>
+      <button data-layer="twin">Twin</button>
+    </div>
+    <canvas id="map" width="440" height="440"></canvas>
+    <div class="legend" id="map-legend"></div>
+    <h3>Selected block</h3>
+    <table class="kv" id="block-info"></table>
+  </section>
+
+  <section class="panel" id="p-3d">
+    <h2>3D twin view <span class="sub" id="view-sub"></span></h2>
+    <div class="seg" id="views">
+      <button data-view="evidence" class="on">Block evidence</button>
+      <button data-view="spacetime">Space-time repository</button>
+      <span class="note" id="view-note"></span>
+    </div>
+    <div id="view3d"></div>
+    <div class="legend" id="legend3d"></div>
+  </section>
+
+  <section class="panel" id="p-block">
+    <h2>Ledger history of the selected block</h2>
+    <svg id="spark" width="446" height="150"></svg>
+    <div class="scroll"><table class="data" id="hist"></table></div>
+  </section>
+
+  <section class="panel wide" id="p-time">
+    <h2>Repository timeline <span class="sub">decision shares per version (bars), cumulative delta storage (line); click to open a version</span></h2>
+    <svg id="timeline"></svg>
+  </section>
+</main>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>
